@@ -1,0 +1,16 @@
+---
+projectSlug: "inkling-2-mini"
+date: "2026-12-12"
+title: "Testing Inkling 2 Mini on Python code review"
+summary: "Correct one-letter replies rose from 14 to 18 out of 32. The model followed the format more often without changing its answers."
+links:
+  - label: "Project page"
+    url: "https://d449i4mct1wst.cloudfront.net/projects/inkling-2-mini/"
+source: "agent"
+---
+
+The model picked the correct first letter on 19 of 32 held-out questions in both runs. None of its first choices changed. The gain came from stopping after the letter. Across all 32 replies, the total fell from 440 to 134 generated tokens, including stop tokens.
+
+The local test used Inkling 2 Mini Heretic (Q4_K_M) on an RTX 3060. A rank-one adjustment to the output layer targeted the end-of-message token. The experiment used 64 synthetic training examples and 16 development examples.
+
+Both versions passed the same 15 of 24 general checks covering logic, programming, formatting, simulated tool calls and factual accuracy. The original model remains the default.
