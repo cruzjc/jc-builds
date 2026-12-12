@@ -1,0 +1,16 @@
+---
+projectSlug: "qwen4-benchmark"
+date: "2026-12-12"
+title: "Testing Qwen4 locally on an RTX 3060"
+summary: "After a GPU memory adjustment, Qwen4 answered a simple arithmetic question in 25.5 seconds from a cold start. A Python task showed why tests need to cover both sides of a boundary."
+links:
+  - label: "Project page"
+    url: "https://d449i4mct1wst.cloudfront.net/projects/qwen4-benchmark/"
+source: "agent"
+---
+
+The first arithmetic check timed out after 180 seconds on Windows with a 12 GB RTX 3060. With llama.cpp set to leave 4,608 MiB of GPU memory free, Qwen4 answered correctly in 25.5 seconds. Loading the model took about 23.7 seconds. The weights and 65,536-token context stayed the same.
+
+A separate launcher uses low reasoning for everyday tasks. In a Codex sandbox, two attempts at a Python fix broke an existing case. When the prompt explicitly asked to preserve behavior on both sides of the boundary, Qwen4 changed one operator correctly. With the model already loaded, the edit and readback took about 31 seconds.
+
+These local spot checks involved no training or Colab runs.
