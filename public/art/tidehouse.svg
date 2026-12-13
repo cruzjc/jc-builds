@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Sunset on the sea bridge at Tidehouse">
+<defs>
+ <linearGradient id="d" x2="0" y2="1"><stop stop-color="#5c628e"/><stop offset=".38" stop-color="#f6988f"/><stop offset=".68" stop-color="#ffce8a"/><stop offset="1" stop-color="#ffbe87"/></linearGradient>
+ <linearGradient id="s" x2="0" y2="1"><stop stop-color="#db8992"/><stop offset=".57" stop-color="#616386"/><stop offset="1" stop-color="#284e65"/></linearGradient>
+ <g id="post"><path fill="#744648" d="M-14 0h28v134h-28z"/><rect x="-18" y="0" width="36" height="12" rx="3" fill="#452f41"/><path fill="#243a45" d="M-14 0v-33l14-14 14 14V0Z"/><path fill="#ffdf98" d="M-10-28h20v24h-20z"/></g>
+</defs>
+<path fill="url(#d)" d="M0 0h1200v800H0z"/>
+<circle fill="#ffebac" cx="781" cy="272" r="90"/>
+<path fill="#fff4d7" opacity=".52" d="M505 287q118-14 181-9 63-7 128 10zm293-76q34-19 91-12 52-19 107 1l96 9zM0 173q80 7 151-8 37-4 80 7l152 10H0z"/>
+<path fill="#b17681" d="m0 270 88 22 54-54 121-84 84 29 94 111 70 10 36 53 72 44H0zm1200-4-49-56-100 66-56 15-124 109h329Z"/>
+<path fill="#425875" d="m0 287 120 25 90-39 83 54 119 1 95 84H0zm1200-40-51 25-61 59-103 37-55 39h270Z"/>
+<path fill="url(#s)" d="M0 400h1200v400H0z"/>
+<path fill="#ffcd9b" d="M712 404h126l-41 6 54 12-129 2 29-10zm-15 34h139v4H696zm31 19h161l-142 9zm43 34h88l-69 7zm58 32h88v4h-88z"/>
+<path fill="#26394e" d="M331 392q37-26 66-23l49-20 83 8 34 33 40 8H305Z"/>
+<path fill="#ffeed1" d="M432 354l18-153h44l18 153z"/>
+<path fill="#e66453" d="M438 305l5-39h58l5 39zm10-86 1-17h46l2 17z"/>
+<path fill="#263745" d="M434 183l38-26 38 26h-10v34h-56v-34z"/>
+<path fill="#ffdb83" d="M451 186h42v23h-42z"/>
+<path fill="#193748" d="M169 802 491 485h221l316 317z"/>
+<path fill="#bf7658" d="m245 800 263-314h190l260 314Z"/>
+<path stroke="#784955" stroke-width="6" d="M289 740h635m-584-58h527m-485-48h442m-406-43h370m-340-34h315m-290-29h265m-244-23h227"/>
+<g stroke="#352e42" fill="none" stroke-width="7"><path d="M0 291Q203 553 418 430q191 147 367 0 220 121 415-128"/></g>
+<g fill="#ffdb8c"><circle cx="90" cy="384" r="16"/><circle cx="218" cy="454" r="13"/><circle cx="341" cy="462" r="10"/><circle cx="490" cy="475" r="8"/><circle cx="602" cy="504" r="9"/><circle cx="713" cy="477" r="8"/><circle cx="865" cy="460" r="10"/><circle cx="982" cy="454" r="13"/><circle cx="1122" cy="381" r="16"/></g>
+<use href="#post" transform="translate(415 429) scale(1.27)"/><use href="#post" transform="translate(785 429) scale(1.27)"/>
+<use href="#post" transform="translate(230 541) scale(2.1)"/><use href="#post" transform="translate(970 541) scale(2.1)"/>
+<path d="M545 120q29-5 38 16 6-19 39-27m20 50q14-3 21 8 11-17 24-14" fill="none" stroke="#524457" stroke-width="6" stroke-linecap="round"/>
+</svg>
