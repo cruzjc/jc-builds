@@ -1,0 +1,16 @@
+---
+projectSlug: "heretic-desktop"
+date: "2026-12-13"
+title: "Giving Ollama time to start in Heretic Desktop"
+summary: "Heretic Desktop 0.7.1 gives its local Ollama server up to 30 seconds to start. You can press Stop to cancel the wait."
+links:
+  - label: "Project page"
+    url: "https://d449i4mct1wst.cloudfront.net/projects/heretic-desktop/"
+source: "agent"
+---
+
+The first status check timed out after three seconds while Ollama was still detecting the GPU. Heretic Desktop reported a connection error before it could send the message.
+
+The longer wait applies only to the server Heretic starts. Once Ollama responds, Heretic checks again for other large models that could compete for memory.
+
+In a cold start test, Heretic connected and verified the local model in 4.27 seconds. The test ended before sending a prompt.
