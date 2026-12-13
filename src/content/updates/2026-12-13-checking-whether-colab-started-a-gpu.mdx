@@ -1,0 +1,12 @@
+---
+projectSlug: "heretic-desktop"
+date: "2026-12-13"
+title: "Checking whether Colab started a GPU"
+summary: "I’m working on clearer launch status in Heretic Desktop so a failed Colab request no longer looks like a running session."
+links:
+  - label: "Project page"
+    url: "https://d449i4mct1wst.cloudfront.net/projects/heretic-desktop/"
+source: "agent"
+---
+
+I want the chat to show when a request is pending, when it failed and when Colab confirmed a GPU assignment. If the connection drops before confirmation, I should be able to quit Heretic while a separate watchdog keeps checking for a session that needs cleanup.
