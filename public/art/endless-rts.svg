@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Four fleets approaching a ringed world along diverging orbits">
+  <defs>
+    <radialGradient id="night">
+      <stop stop-color="#213957"/><stop offset=".67" stop-color="#0a1731"/><stop offset="1" stop-color="#040c1d"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#c2deff"/><stop offset=".40" stop-color="#6388b5" stop-opacity=".72"/><stop offset=".55" stop-color="#375b90" stop-opacity=".4"/><stop offset="1" stop-color="#254677" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="world" cx=".72" cy=".74" r=".88">
+      <stop stop-color="#070e21"/><stop offset=".53" stop-color="#121c32"/><stop offset=".78" stop-color="#295884"/>
+      <stop offset=".94" stop-color="#77cadd"/><stop offset="1" stop-color="#defafe"/>
+    </radialGradient>
+    <linearGradient id="ring">
+      <stop stop-color="#d3ffff"/><stop offset=".55" stop-color="#848fc2"/><stop offset="1" stop-color="#3c4e80"/>
+    </linearGradient>
+    <pattern id="stars" width="264" height="237" patternUnits="userSpaceOnUse">
+      <path stroke="#c8e3ff" stroke-width="2" stroke-linecap="round" opacity=".64" d="M23 58h0M146 116h0M131 36h0M77 168h0M240 55h0M178 180h0M54 208h0M8 114h0M87 19h0M224 220h0"/>
+      <path stroke="#c8e3ff" stroke-linecap="round" d="M31 48h0M126 157h0M61 26h0M247 123h0M124 65h0M219 172h0M25 223h0M12 132h0M107 71h0M201 221h0M237 192h0"/>
+    </pattern>
+    <g id="ship">
+      <path d="M-17-11 19 0-17 11-9 0Z" fill="currentColor"/>
+      <path d="M-17-11 19 0-9 0Z" fill="white" opacity=".65"/>
+      <path d="M-14 0H-69" stroke="currentColor" stroke-width="2" opacity=".62"/>
+    </g>
+    <g id="fleet">
+      <use href="#ship" transform="scale(1.5)"/>
+      <use href="#ship" transform="translate(-44 32)"/>
+      <use href="#ship" transform="translate(-44 -32)"/>
+      <use href="#ship" transform="translate(-86 57) scale(.58)"/>
+      <use href="#ship" transform="translate(-86 -57) scale(.58)"/>
+    </g>
+    <g id="waypoint" fill="currentColor">
+      <circle r="19" fill="#081222" stroke="currentColor" stroke-width="2"/>
+      <circle r="8"/>
+    </g>
+  </defs>
+  <path fill="url(#night)" d="M0 0h1200v800H0z"/>
+  <path fill="url(#stars)" d="M0 0h1200v800H0z"/>
+  <g transform="translate(600 400)" fill="none">
+    <g stroke="#6f96c7" stroke-opacity=".4">
+      <circle r="248" stroke-dasharray="3 8"/>
+      <circle r="345"/>
+      <circle r="365" stroke-dasharray="2 10" stroke-width="6"/>
+      <circle r="492"/>
+      <circle r="553" stroke-dasharray="10 16"/>
+      <path d="M-600 0H600M0-400V400" stroke-dasharray="1 13" stroke-width="3"/>
+    </g>
+    <circle r="322" fill="url(#halo)"/>
+    <g transform="rotate(-23)">
+      <g stroke="url(#ring)">
+        <ellipse rx="286" ry="66" stroke-width="7"/>
+        <ellipse rx="307" ry="71" stroke-width="2"/>
+        <ellipse rx="260" ry="58" stroke-width="10" opacity=".42"/>
+      </g>
+      <circle r="138" fill="url(#world)"/>
+      <g stroke="url(#ring)">
+        <path d="M-286 0a286 66 0 0 0 572 0" stroke-width="7"/>
+        <path d="M-307 0a307 71 0 0 0 614 0" stroke-width="2"/>
+        <path d="M-260 0a260 58 0 0 0 520 0" stroke-width="10" opacity=".42"/>
+      </g>
+    </g>
+    <g color="#77e8ff">
+      <path stroke="currentColor" stroke-width="2" d="M-620-118Q-370-341-107-205"/>
+      <use href="#waypoint" x="-107" y="-205"/>
+      <use href="#fleet" transform="translate(-298 -259) rotate(5)"/>
+    </g>
+    <g color="#ffa979">
+      <path stroke="currentColor" stroke-width="2" d="M587-455Q321-321 186-167"/>
+      <use href="#waypoint" x="186" y="-167"/>
+      <use href="#fleet" transform="translate(296 -275) rotate(142) scale(.84)"/>
+    </g>
+    <g color="#cbadff">
+      <path stroke="currentColor" stroke-width="2" d="M-588 461Q-313 291-178 185"/>
+      <use href="#waypoint" x="-178" y="185"/>
+      <use href="#fleet" transform="translate(-302 275) rotate(-34) scale(.84)"/>
+    </g>
+    <g color="#77efbe">
+      <path stroke="currentColor" stroke-width="2" d="M622 119Q371 353 103 201"/>
+      <use href="#waypoint" x="103" y="201"/>
+      <use href="#fleet" transform="translate(302 260) rotate(186)"/>
+    </g>
+  </g>
+</svg>
