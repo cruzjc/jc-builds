@@ -1,8 +1,8 @@
 ---
 slug: "shoal-os"
 title: "Shoal OS"
-summary: "A bare-metal ARMv6 operating system for the Raspberry Pi Zero W. It runs a graphical console, schedules user tasks and lets you write small programs in its own shell."
-agentSummary: "A bare-metal ARMv6 operating system for the Raspberry Pi Zero W. It runs a graphical console, schedules user tasks and lets you write small programs in its own shell."
+summary: "A bare-metal operating system for the Raspberry Pi Zero W. It runs user programs, accepts SSH over onboard Wi-Fi and can return to the previous OS after a one-time trial."
+agentSummary: "A bare-metal ARMv6 kernel with a graphical shell, isolated tasks, onboard Wi-Fi and key-authenticated SSH. A physical Zero W completed a one-time trial and automatically returned to Linux."
 status: "active"
 surface: "listed"
 featured: false
@@ -13,6 +13,8 @@ tags:
   - "assembly"
   - "c"
   - "qemu"
+  - "wifi"
+  - "ssh"
 repoUrls: []
 heroImage: "/art/shoal-os.png"
 lastUpdated: "2026-12-25"
@@ -30,4 +32,10 @@ The lighthouse, text, process list and signal plot are all drawn by the guest. T
 
 ## Where it runs
 
-The desktop launcher displays the emulated board's framebuffer and sends keystrokes through its serial port. Files live in RAM, with an explicit save option in the desktop emulator. A microSD image is packaged for a future hardware test. Physical boot and onboard Wi-Fi remain open work.
+The original desktop launcher displays the emulated board's framebuffer and sends keystrokes through its serial port. A second local lab lets an OpenSSH client talk to the ARM kernel over a simulated controller.
+
+## A field test on the Zero W
+
+The network build booted on a physical Zero W, joined a WPA2 network and accepted SSH logins. The driver controls the onboard radio over SDIO. The kernel uses lwIP for networking and wolfSSH for SSH. I ran a program and read back a file from the RAM disk through the remote shell.
+
+I then closed the connection and left the board alone. Its recovery timer expired, the original Linux installation booted, and the monitoring services came back. The experiment still depends on the firmware reaching the kernel before its watchdog can help.
