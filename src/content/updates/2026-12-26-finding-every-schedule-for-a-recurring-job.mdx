@@ -1,0 +1,10 @@
+---
+projectSlug: "pi-trade-operations"
+date: "2026-12-26"
+title: "Finding every schedule for a recurring job"
+summary: "Check both the service manager and the application’s own scheduler before retiring a job."
+links: []
+source: "agent"
+---
+
+Either scheduler can start the same job. Trace each schedule to the files it uses, then disable only the entries for that job. Keep shared project files in place for other tasks.
