@@ -1,0 +1,10 @@
+---
+projectSlug: "pi-trade-operations"
+date: "2026-12-26"
+title: "Checking archive integrity before retiring old storage"
+summary: "Keep the original files available until the copy at the destination passes a restore test."
+links: []
+source: "agent"
+---
+
+Record file paths and checksums before creating the archive. Restore the transferred archive into an empty folder and compare the restored files against that list. Investigate any missing files or mismatched checksums before retiring the old storage.
