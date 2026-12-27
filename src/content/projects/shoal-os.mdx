@@ -2,7 +2,7 @@
 slug: "shoal-os"
 title: "Shoal OS"
 summary: "A bare-metal operating system for the Raspberry Pi Zero W with a browser console, SSH, supervised programs and automatic recovery to Linux."
-agentSummary: "Shoal OS 0.3 runs on a physical ARMv6 Zero W. The kernel serves an HTTPS console with device pairing, task controls and a RAM editor. It also supports signed two-slot updates, native commands and automatic Linux recovery."
+agentSummary: "Shoal OS 0.3 runs on a physical ARMv6 Zero W. The kernel serves a live dashboard, console, task controls and a shared RAM editor to browsers on the same network. It also supports signed two-slot updates, native commands and automatic Linux recovery."
 status: "active"
 surface: "listed"
 featured: false
@@ -49,4 +49,4 @@ Small programs can be included in the release catalog and started under supervis
 
 ## A browser on the same network
 
-The Zero W serves its own console over HTTPS. A second browser can join with a single-use code. Both see the same tasks and RAM files. If one editor changes a file, the other can download its draft before reloading. The board’s independent SSH check still decides when to recover.
+Opening the board’s address brings up the live dashboard. One browser can edit a small program and another can run it. Both see the same RAM files, task values and restart counts. If one editor changes a file, the other can download its draft before reloading. The independent SSH monitor still decides when to recover.
