@@ -1,8 +1,8 @@
 ---
 slug: "pi5-desktop-os"
 title: "Pi 5 Desktop OS"
-summary: "A plan for a Raspberry Pi 5 operating system with its own kernel, drivers and graphical desktop. The goal is to resume the same work from Windows Remote Desktop or a web browser."
-agentSummary: "Research plan for an AArch64 kernel, native apps and a shared desktop on Raspberry Pi 5. Built-in Wi-Fi comes first. The Pi would serve Windows RDP and desktop and mobile web clients directly."
+summary: "A custom Raspberry Pi 5 operating system in planning. The Pi would run a graphical workspace for AI projects and serve it directly to Windows Remote Desktop and web browsers."
+agentSummary: "Plan for an AArch64 kernel, onboard Wi-Fi, shared RDP and web desktop, isolated project tools and agent teams. Offline interaction studies cover review, permission limits and recovery. No OS image is available yet."
 status: "research"
 surface: "listed"
 featured: false
@@ -11,6 +11,7 @@ tags:
   - "operating-systems"
   - "aarch64"
   - "remote-desktop"
+  - "ai-agents"
 repoUrls: []
 heroImage: "/art/pi5-desktop-os.svg"
 lastUpdated: "2026-12-26"
@@ -27,6 +28,12 @@ The Pi would keep applications running when a client disconnects. Open a note on
 The design keeps the Pi's boot firmware and the radio's firmware. The project would build its own 64-bit Arm kernel, device drivers, window system and native apps. Built-in Wi-Fi is the first networking target.
 
 Two services on the Pi would share one desktop. Windows Remote Desktop would use RDP. Desktop and mobile browsers would use HTTPS and a secure WebSocket. Only one client would control the session at a time.
+
+## A workspace for agents
+
+The Pi would keep the project files, run the tools and record each decision. Separate provider apps could request model responses using an approved connection. A project could assign a reviewer just the proposed changes and test results. Each paid API request would wait for the owner.
+
+The design also covers private sites and downloadable builds. If the Pi lacks the tools to build a particular format, the desktop would show that limitation.
 
 ## Adding features
 
