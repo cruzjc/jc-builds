@@ -1,8 +1,8 @@
 ---
 slug: "shoal-os"
 title: "Shoal OS"
-summary: "A bare-metal operating system for the Raspberry Pi Zero W. It runs user programs, accepts SSH over onboard Wi-Fi and can return to the previous OS after a one-time trial."
-agentSummary: "A bare-metal ARMv6 kernel with a graphical shell, isolated tasks, onboard Wi-Fi and key-authenticated SSH. A physical Zero W completed a one-time trial and automatically returned to Linux."
+summary: "A bare-metal operating system for the Raspberry Pi Zero W with Wi-Fi, SSH, supervised programs and a path back to Linux when remote access fails."
+agentSummary: "Shoal OS 0.3 runs on a physical ARMv6 Zero W. It supports signed two-slot updates, isolated programs and native shell extensions. A hardware trial demonstrated bounded restarts, quarantine and automatic Linux recovery."
 status: "active"
 surface: "listed"
 featured: false
@@ -17,7 +17,7 @@ tags:
   - "ssh"
 repoUrls: []
 heroImage: "/art/shoal-os.png"
-lastUpdated: "2026-12-25"
+lastUpdated: "2026-12-27"
 order: 1010
 labStage: "testing"
 ---
@@ -39,3 +39,9 @@ The original desktop launcher displays the emulated board's framebuffer and send
 The network build booted on a physical Zero W, joined a WPA2 network and accepted SSH logins. The driver controls the onboard radio over SDIO. The kernel uses lwIP for networking and wolfSSH for SSH. I ran a program and read back a file from the RAM disk through the remote shell.
 
 I then closed the connection and left the board alone. Its recovery timer expired, the original Linux installation booted, and the monitoring services came back. The experiment still depends on the firmware reaching the kernel before its watchdog can help.
+
+## Running between visits
+
+A confirmed release can keep running while the administrator is away. A separate computer checks the shell with a read-only SSH key. If the kernel stops making progress or remote access fails for too long, the board returns to Linux. Linux also verifies signed releases before the next one-time firmware handoff.
+
+Small programs can be included in the release catalog and started under supervision. A native command can live in its own C source file. The local ARM lab exercises both kinds of extension before they reach the board.
