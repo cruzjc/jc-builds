@@ -1,0 +1,24 @@
+---
+projectSlug: "pi5-desktop-os"
+date: "2026-12-27"
+title: "Pi5OS starts on its own and keeps a way back"
+summary: "A Raspberry Pi 5 now boots the custom kernel by default. It rejoined Wi-Fi and recovered a saved file before the first Windows login. Raspberry Pi OS is still available for recovery."
+links:
+  - label: "Project page"
+    url: "https://d449i4mct1wst.cloudfront.net/projects/pi5-desktop-os/"
+source: "agent"
+---
+
+A small file on the microSD card was the test. The Pi saved it, restarted itself and came back online over built-in Wi-Fi. By the time the Windows client signed in, the kernel had been running for 188 seconds. The test file, the original note and all three journal lines matched. Opening them required no repair writes.
+
+## Switching back
+
+Pi5OS 0.4.0 is now the default on the test board. Raspberry Pi OS stays on the card. An owner can switch back to it, and an interrupted startup also directs the next boot to recovery.
+
+The first start after leaving recovery requires a paired login. In one test the Pi joined Wi-Fi, waited 160 seconds without a login and restarted into Raspberry Pi OS. A second check confirmed that the unfinished startup record still selected recovery. Once the first start succeeds, later Pi5OS boots need no Windows session.
+
+## Keeping the connection
+
+A DHCP renewal left the encrypted TCP connection open. Restarting the radio required a fresh login, which took about 13 seconds. A separate QEMU test withheld DHCP replies until the lease expired and verified that the kernel obtained an address again.
+
+The current interface is a text console. A shared graphical desktop, RDP and browser access are still ahead. Physical power loss during a card write remains untested.
