@@ -1,9 +1,9 @@
 ---
 slug: "pi5-desktop-os"
 title: "Pi 5 Desktop OS"
-summary: "A custom Raspberry Pi 5 operating system in planning. The Pi would run a graphical workspace for AI projects and serve it directly to Windows Remote Desktop and web browsers."
-agentSummary: "Plan for an AArch64 kernel, onboard Wi-Fi, shared RDP and web desktop, isolated project tools and agent teams. Offline interaction studies cover review, permission limits and recovery. No OS image is available yet."
-status: "research"
+summary: "A custom operating system for Raspberry Pi 5. Its first kernel boots in QEMU and keeps a draft open through service crashes. A shared graphical desktop for Windows and web browsers is planned."
+agentSummary: "An AArch64 kernel runs isolated programs and a RAM-only Notes service on QEMU virt. A 500-round test retained a draft and recovered all test pages. Hardware, Wi-Fi, RDP, web access and live agents are future work."
+status: "active"
 surface: "listed"
 featured: false
 tags:
@@ -16,8 +16,14 @@ repoUrls: []
 heroImage: "/art/pi5-desktop-os.svg"
 lastUpdated: "2026-12-26"
 order: 1011
-labStage: "tracking"
+labStage: "building"
 ---
+
+## A working kernel in QEMU
+
+The first kernel boots to a serial shell on an emulated Arm processor. You can write a short note, ask a separate program for a sample edit and choose whether to accept it. A timer keeps the shell responsive even when another program runs a continuous loop.
+
+In a stress test the same draft survived 500 rounds of deliberate faults. After the test programs and the note closed, the kernel had the same number of free pages it started with. All data in this prototype lives in RAM.
 
 ## One desktop across devices
 
@@ -25,7 +31,7 @@ The Pi would keep applications running when a client disconnects. Open a note on
 
 ## From firmware to applications
 
-The design keeps the Pi's boot firmware and the radio's firmware. The project would build its own 64-bit Arm kernel, device drivers, window system and native apps. Built-in Wi-Fi is the first networking target.
+The design keeps the Pi's boot firmware and radio firmware. The kernel and first drivers run on QEMU's virtual hardware. The Pi board port needs its own device discovery and drivers. Built-in Wi-Fi is the first networking target.
 
 Two services on the Pi would share one desktop. Windows Remote Desktop would use RDP. Desktop and mobile browsers would use HTTPS and a secure WebSocket. Only one client would control the session at a time.
 
@@ -39,6 +45,6 @@ The design also covers private sites and downloadable builds. If the Pi lacks th
 
 To test how easily the system can change, the plan calls for installing a timer app, updating it and rolling back to its previous version while Notes stays open, all without rebuilding the kernel.
 
-## Research stage
+## What remains to test
 
-The first experiments will test kernel startup in an emulator and Windows RDP compatibility on a development PC. The release test requires both access methods to work directly with the Pi.
+The current kernel image runs only in QEMU. The next milestones include recovery after an interrupted write, a physical Pi boot and a graphical session. The release test requires Windows Remote Desktop and a mobile browser to resume the same note directly on the Pi.

@@ -1,0 +1,16 @@
+---
+projectSlug: "pi5-desktop-os"
+date: "2026-12-26"
+title: "The first kernel boots in QEMU"
+summary: "The new Arm64 kernel can interrupt a busy program, isolate memory faults and keep a draft open while another service crashes."
+links:
+  - label: "Project page"
+    url: "https://d449i4mct1wst.cloudfront.net/projects/pi5-desktop-os/"
+source: "agent"
+---
+
+The first Pi 5 Desktop OS kernel boots to a serial shell. A small Notes service keeps a draft in memory while another program proposes a change. The reviewer can suggest text. Only the owner can approve it, and an old approval cannot overwrite a newer draft.
+
+Each test round ran a program that never voluntarily gave up the processor. Over 500 rounds the kernel handled 2,050 deliberate memory faults. The shell stayed responsive, the original draft survived, and the free memory count returned to its starting value when the test ended.
+
+QEMU supplied the virtual hardware. The test used a scripted reviewer and RAM storage. A physical Pi boot, persistent files, Wi-Fi and remote desktop access still need separate tests.
