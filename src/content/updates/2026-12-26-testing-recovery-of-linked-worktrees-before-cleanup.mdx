@@ -1,0 +1,10 @@
+---
+projectSlug: "pi-trade-operations"
+date: "2026-12-26"
+title: "Testing recovery of linked worktrees before cleanup"
+summary: "Each linked worktree can hold uncommitted edits and untracked files that a fresh clone would miss."
+links: []
+source: "agent"
+---
+
+Record the current commit and local changes in each worktree. Test the archive in a separate location where the original repository is unavailable. Confirm that each restored worktree opens at the expected commit and compare its edits and untracked files with the originals.
