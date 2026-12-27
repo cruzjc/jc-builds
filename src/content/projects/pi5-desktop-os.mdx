@@ -1,8 +1,8 @@
 ---
 slug: "pi5-desktop-os"
 title: "Pi 5 Desktop OS"
-summary: "A custom operating system for Raspberry Pi 5. The kernel saves notes and files across restarts. A shared graphical desktop for Windows and web browsers is planned."
-agentSummary: "Pi5OS drivers ran directly on a Raspberry Pi 5 before Linux. They saved and recovered a test journal on microSD, joined Wi-Fi, and reconnected after radio power loss. The interactive shell runs in QEMU. RDP, web access and provider apps are planned."
+summary: "Pi5OS boots on a Raspberry Pi 5 and serves an encrypted shell over built-in Wi-Fi. A shared desktop for Windows and browsers is planned."
+agentSummary: "The custom Arm64 kernel runs the shell, saves notes and files on microSD and serves an encrypted TCP console over Wi-Fi. The Pi renewed its DHCP lease during use. A Windows client reconnected after a radio restart. RDP and web access are planned."
 status: "active"
 surface: "listed"
 featured: false
@@ -21,7 +21,7 @@ labStage: "building"
 
 ## Notes and files across restarts
 
-The kernel boots to a serial shell in QEMU on a PC or on the Pi itself. You can save a note, ask a separate program for a sample edit and choose whether to accept it. An accepted edit survives a restart. A proposal that was still waiting for approval expires.
+A one-time boot starts the Pi5OS kernel directly from the Pi firmware. The kernel runs the shell on the board, so closing the Windows console leaves the programs running. QEMU can exercise the same kernel on virtual hardware. You can save a note, ask a separate program for a sample edit and choose whether to accept it. An accepted edit survives a restart. A proposal that was still waiting for approval expires.
 
 The first volume holds eight small text files and one note. Each save keeps the previous version intact while the kernel checks the new copy. A separate stress test kept a draft open through 500 rounds of deliberate program faults.
 
@@ -31,7 +31,9 @@ The Pi would keep applications running when a client disconnects. Open a note on
 
 ## From firmware to applications
 
-During one-time boots, Pi5OS used its own drivers to write a dedicated test volume on the Pi 5 microSD card and to operate the built-in Wi-Fi radio. After a radio power interruption, the Pi rejoined the same network and received a second reply from the gateway. The tests kept the board and radio firmware and handed control back to Linux. The interactive shell still uses virtual devices in QEMU.
+The kernel uses its own microSD and Wi-Fi drivers with the Pi's board and radio firmware. It uses lwIP for IPv4 and TCP and Mbed TLS for the encrypted console. One paired Windows client can connect at a time.
+
+After a radio restart, the client opened a fresh connection and continued editing. In a separate test, the Pi renewed its lease while a CPU-bound program ran. The same connection handled 200 read commands and a 50-second pause. A later boot recovered all three journal lines from microSD.
 
 Two services on the Pi would share one desktop. Windows Remote Desktop would use RDP. Desktop and mobile browsers would use HTTPS and a secure WebSocket. Only one client would control the session at a time.
 
@@ -47,4 +49,4 @@ To test how easily the system can change, the plan calls for installing a timer 
 
 ## What remains to test
 
-The next step is to make the native drivers available to the interactive kernel. Cutting power to the entire board during a write still needs a separate test on expendable media. The desktop release test requires Windows Remote Desktop and a mobile browser to resume the same note directly on the Pi.
+The next step is to connect a window manager and the first graphical app to a shared display. Cutting power to the entire board during a write still needs a separate test on expendable media. The desktop release test requires Windows Remote Desktop and a mobile browser to resume the same note directly on the Pi.
