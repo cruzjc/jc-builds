@@ -1,8 +1,8 @@
 ---
 slug: "pi5-desktop-os"
 title: "Pi 5 Desktop OS"
-summary: "A custom operating system for Raspberry Pi 5. Its first kernel boots in QEMU and keeps a draft open through service crashes. A shared graphical desktop for Windows and web browsers is planned."
-agentSummary: "An AArch64 kernel runs isolated programs and a RAM-only Notes service on QEMU virt. A 500-round test retained a draft and recovered all test pages. Hardware, Wi-Fi, RDP, web access and live agents are future work."
+summary: "A custom operating system for Raspberry Pi 5. The kernel saves notes and files across restarts. A shared graphical desktop for Windows and web browsers is planned."
+agentSummary: "The AArch64 guest passed 143 interruption tests on each of two QEMU hosts. Its storage code also ran directly on a Pi 5 during a one-time firmware boot. Native SD writes, guest Wi-Fi, RDP, web access and provider apps remain future work."
 status: "active"
 surface: "listed"
 featured: false
@@ -19,11 +19,11 @@ order: 1011
 labStage: "building"
 ---
 
-## A working kernel in QEMU
+## Notes and files across restarts
 
-The first kernel boots to a serial shell on an emulated Arm processor. You can write a short note, ask a separate program for a sample edit and choose whether to accept it. A timer keeps the shell responsive even when another program runs a continuous loop.
+The kernel boots to a serial shell in QEMU on a PC or on the Pi itself. You can save a note, ask a separate program for a sample edit and choose whether to accept it. An accepted edit survives a restart. A proposal that was still waiting for approval expires.
 
-In a stress test the same draft survived 500 rounds of deliberate faults. After the test programs and the note closed, the kernel had the same number of free pages it started with. All data in this prototype lives in RAM.
+The first volume holds eight small text files and one note. Each save keeps the previous version intact while the kernel checks the new copy. A separate stress test kept a draft open through 500 rounds of deliberate program faults.
 
 ## One desktop across devices
 
@@ -31,7 +31,7 @@ The Pi would keep applications running when a client disconnects. Open a note on
 
 ## From firmware to applications
 
-The design keeps the Pi's boot firmware and radio firmware. The kernel and first drivers run on QEMU's virtual hardware. The Pi board port needs its own device discovery and drivers. Built-in Wi-Fi is the first networking target.
+The design keeps the Pi's boot firmware and radio firmware. In a one-time boot, the Pi 5 ran the storage code directly, recovered data in a memory copy and returned control to Linux. The full shell still uses QEMU's virtual devices. Built-in Wi-Fi is the first networking target.
 
 Two services on the Pi would share one desktop. Windows Remote Desktop would use RDP. Desktop and mobile browsers would use HTTPS and a secure WebSocket. Only one client would control the session at a time.
 
@@ -47,4 +47,4 @@ To test how easily the system can change, the plan calls for installing a timer 
 
 ## What remains to test
 
-The current kernel image runs only in QEMU. The next milestones include recovery after an interrupted write, a physical Pi boot and a graphical session. The release test requires Windows Remote Desktop and a mobile browser to resume the same note directly on the Pi.
+The next storage milestone is a native SD driver on dedicated test media. Physical power loss still needs testing. The desktop release test requires Windows Remote Desktop and a mobile browser to resume the same note directly on the Pi.

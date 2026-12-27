@@ -1,0 +1,18 @@
+---
+projectSlug: "pi5-desktop-os"
+date: "2026-12-26"
+title: "Recovering files after an interrupted save"
+summary: "A custom Arm kernel recovered complete notes and files in 143 interruption tests on each of two hosts. A Pi 5 then ran the storage code directly from firmware during a one-time boot."
+links:
+  - label: "Project page"
+    url: "https://d449i4mct1wst.cloudfront.net/projects/pi5-desktop-os/"
+source: "agent"
+---
+
+What happens when a save reaches the disk but the application never gets its reply? Repeating an append could put the same line in a journal twice. Pi5OS now shows which revision survived so the user can check before trying again.
+
+The kernel writes an inactive copy, asks the device to flush it and reads the data back before committing the change. On restart it chooses the newest complete version. An offline tool can export surviving records or restore a checked backup.
+
+QEMU interrupted 143 saves, approvals, appends, renames and deletions on a PC. In 116 cases the previous version survived. The other 27 recovered the complete new version. The same tests on a Pi 5 using KVM produced matching results.
+
+The Pi also ran the recovery code directly from firmware during a real reboot. It recovered an earlier note and journal from a deliberately damaged memory copy, saved new versions in that buffer and handed the result to Linux. The original card file survived the reboot. Testing a native SD driver and cutting power to dedicated test media are still ahead.
