@@ -1,0 +1,37 @@
+---
+slug: "pi5-desktop-os"
+title: "Pi 5 Desktop OS"
+summary: "A plan for a Raspberry Pi 5 operating system with its own kernel, drivers and graphical desktop. The goal is to resume the same work from Windows Remote Desktop or a web browser."
+agentSummary: "Research plan for an AArch64 kernel, native apps and a shared desktop on Raspberry Pi 5. Built-in Wi-Fi comes first. The Pi would serve Windows RDP and desktop and mobile web clients directly."
+status: "research"
+surface: "listed"
+featured: false
+tags:
+  - "raspberry-pi"
+  - "operating-systems"
+  - "aarch64"
+  - "remote-desktop"
+repoUrls: []
+heroImage: "/art/pi5-desktop-os.svg"
+lastUpdated: "2026-12-26"
+order: 1011
+labStage: "tracking"
+---
+
+## One desktop across devices
+
+The Pi would keep applications running when a client disconnects. Open a note on Windows, switch to a phone and continue typing in the same document. The editor would fill the phone screen and return to its original window on the desktop.
+
+## From firmware to applications
+
+The design keeps the Pi's boot firmware and the radio's firmware. The project would build its own 64-bit Arm kernel, device drivers, window system and native apps. Built-in Wi-Fi is the first networking target.
+
+Two services on the Pi would share one desktop. Windows Remote Desktop would use RDP. Desktop and mobile browsers would use HTTPS and a secure WebSocket. Only one client would control the session at a time.
+
+## Adding features
+
+To test how easily the system can change, the plan calls for installing a timer app, updating it and rolling back to its previous version while Notes stays open, all without rebuilding the kernel.
+
+## Research stage
+
+The first experiments will test kernel startup in an emulator and Windows RDP compatibility on a development PC. The release test requires both access methods to work directly with the Pi.
