@@ -1,8 +1,8 @@
 ---
 slug: "shoal-os"
 title: "Shoal OS"
-summary: "A bare-metal operating system for the Raspberry Pi Zero W with Wi-Fi, SSH, supervised programs and a path back to Linux when remote access fails."
-agentSummary: "Shoal OS 0.3 runs on a physical ARMv6 Zero W. It supports signed two-slot updates, isolated programs and native shell extensions. A hardware trial demonstrated bounded restarts, quarantine and automatic Linux recovery."
+summary: "A bare-metal operating system for the Raspberry Pi Zero W with a browser console, SSH, supervised programs and automatic recovery to Linux."
+agentSummary: "Shoal OS 0.3 runs on a physical ARMv6 Zero W. The kernel serves an HTTPS console with device pairing, task controls and a RAM editor. It also supports signed two-slot updates, native commands and automatic Linux recovery."
 status: "active"
 surface: "listed"
 featured: false
@@ -15,6 +15,7 @@ tags:
   - "qemu"
   - "wifi"
   - "ssh"
+  - "https"
 repoUrls: []
 heroImage: "/art/shoal-os.png"
 lastUpdated: "2026-12-27"
@@ -45,3 +46,7 @@ I then closed the connection and left the board alone. Its recovery timer expire
 A confirmed release can keep running while the administrator is away. A separate computer checks the shell with a read-only SSH key. If the kernel stops making progress or remote access fails for too long, the board returns to Linux. Linux also verifies signed releases before the next one-time firmware handoff.
 
 Small programs can be included in the release catalog and started under supervision. A native command can live in its own C source file. The local ARM lab exercises both kinds of extension before they reach the board.
+
+## A browser on the same network
+
+The Zero W serves its own console over HTTPS. A second browser can join with a single-use code. Both see the same tasks and RAM files. If one editor changes a file, the other can download its draft before reloading. The board’s independent SSH check still decides when to recover.
