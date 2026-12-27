@@ -1,0 +1,22 @@
+---
+projectSlug: "pi5-desktop-os"
+date: "2026-12-27"
+title: "Pi5OS saves to microSD and reconnects over Wi-Fi"
+summary: "A Pi 5 saved a journal before Linux started, recovered the previous entry after an interrupted save, and rejoined Wi-Fi after the radio lost power."
+links:
+  - label: "Project page"
+    url: "https://d449i4mct1wst.cloudfront.net/projects/pi5-desktop-os/"
+source: "agent"
+---
+
+## Which journal entry survives?
+
+The Pi 5 wrote the next note and journal entry to a disposable test volume, then stopped before writing the two markers that make a save complete. When the volume reopened, the note and journal were still at revision 4. Completing the save advanced them to revision 5. A separate boot of the Pi5OS shell read the same contents after the Pi returned to normal startup.
+
+## A second reply from the gateway
+
+The built-in radio needed the operating system to handle the WPA2 handshake. With that in place, Pi5OS joined the network, obtained a lease and received a ping reply. The test then switched off power to the radio while the processor and card stayed on.
+
+The first recovery attempt stopped before the handshake. A bounded retry fixed that case. On the next run the radio restarted, the Pi completed a fresh protected connection and the gateway answered again.
+
+The drivers ran before Linux, which remained the normal boot system. A whole-board power cut during a write and a continuously running native desktop are separate milestones.

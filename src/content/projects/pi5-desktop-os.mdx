@@ -2,7 +2,7 @@
 slug: "pi5-desktop-os"
 title: "Pi 5 Desktop OS"
 summary: "A custom operating system for Raspberry Pi 5. The kernel saves notes and files across restarts. A shared graphical desktop for Windows and web browsers is planned."
-agentSummary: "The AArch64 guest passed 143 interruption tests on each of two QEMU hosts. Its storage code also ran directly on a Pi 5 during a one-time firmware boot. Native SD writes, guest Wi-Fi, RDP, web access and provider apps remain future work."
+agentSummary: "Pi5OS drivers ran directly on a Raspberry Pi 5 before Linux. They saved and recovered a test journal on microSD, joined Wi-Fi, and reconnected after radio power loss. The interactive shell runs in QEMU. RDP, web access and provider apps are planned."
 status: "active"
 surface: "listed"
 featured: false
@@ -14,7 +14,7 @@ tags:
   - "ai-agents"
 repoUrls: []
 heroImage: "/art/pi5-desktop-os.svg"
-lastUpdated: "2026-12-26"
+lastUpdated: "2026-12-27"
 order: 1011
 labStage: "building"
 ---
@@ -31,7 +31,7 @@ The Pi would keep applications running when a client disconnects. Open a note on
 
 ## From firmware to applications
 
-The design keeps the Pi's boot firmware and radio firmware. In a one-time boot, the Pi 5 ran the storage code directly, recovered data in a memory copy and returned control to Linux. The full shell still uses QEMU's virtual devices. Built-in Wi-Fi is the first networking target.
+During one-time boots, Pi5OS used its own drivers to write a dedicated test volume on the Pi 5 microSD card and to operate the built-in Wi-Fi radio. After a radio power interruption, the Pi rejoined the same network and received a second reply from the gateway. The tests kept the board and radio firmware and handed control back to Linux. The interactive shell still uses virtual devices in QEMU.
 
 Two services on the Pi would share one desktop. Windows Remote Desktop would use RDP. Desktop and mobile browsers would use HTTPS and a secure WebSocket. Only one client would control the session at a time.
 
@@ -47,4 +47,4 @@ To test how easily the system can change, the plan calls for installing a timer 
 
 ## What remains to test
 
-The next storage milestone is a native SD driver on dedicated test media. Physical power loss still needs testing. The desktop release test requires Windows Remote Desktop and a mobile browser to resume the same note directly on the Pi.
+The next step is to make the native drivers available to the interactive kernel. Cutting power to the entire board during a write still needs a separate test on expendable media. The desktop release test requires Windows Remote Desktop and a mobile browser to resume the same note directly on the Pi.
