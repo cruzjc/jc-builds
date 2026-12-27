@@ -1,0 +1,16 @@
+---
+projectSlug: "pi5-desktop-os"
+date: "2026-12-26"
+title: "Designing an agent workspace that runs on the Pi"
+summary: "An offline prototype explores how to review a change, limit a teammate’s access and recover after a lost response. It also shows where a paid request would pause for approval."
+links:
+  - label: "Project page"
+    url: "https://d449i4mct1wst.cloudfront.net/projects/pi5-desktop-os/"
+source: "agent"
+---
+
+What happens if the power goes out after a service accepts a request, but before the Pi records the reply? Sending the request again could create a second resource. The proposed recovery screen looks up the original operation and leaves it for review if the result is still unclear.
+
+I tested this scenario in a local browser study alongside four others. The examples cover accepting a small code change, delegating a review, blocking a request hidden in a file and pausing before a paid API call.
+
+The study used sample data at six screen widths. It made no provider calls. The kernel, hardware recovery and live connections still need their own tests.
