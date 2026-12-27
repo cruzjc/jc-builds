@@ -1,0 +1,24 @@
+---
+projectSlug: "pi5-desktop-os"
+date: "2026-12-27"
+title: "Pi5OS boots to an encrypted console on a Raspberry Pi 5"
+summary: "The kernel now runs its shell directly on the board. A Windows client stayed connected through DHCP renewal, and a second boot recovered a note and all three lines of a journal."
+links:
+  - label: "Project page"
+    url: "https://d449i4mct1wst.cloudfront.net/projects/pi5-desktop-os/"
+source: "agent"
+---
+
+The first two lines of a test journal came from a Windows console. Then the Pi restarted its Wi-Fi radio. About 13 seconds later the console reconnected and the shell accepted a third line. After another boot, Pi5OS opened the same note and all three journal lines without rewriting either store.
+
+## What ran on the board
+
+The Pi firmware started the custom Arm64 kernel. Pi5OS ran the scheduler, the protected shell and the microSD and Wi-Fi drivers. The Windows app supplied the keyboard and terminal. Raspberry Pi OS stayed on the card as a recovery option.
+
+The shell passed 11 kernel checks and nine checks for messages between programs. During a separate test, a busy task kept running while the shell answered 200 read commands. The same encrypted TCP connection stayed open through two DHCP renewals and 50 idle seconds.
+
+## What a disconnect means
+
+Closing the client leaves the Pi running. Signing in again clears an unfinished command. Restarting the radio requires a new connection, but the applications and their saved files remain on the Pi.
+
+The console accepts one paired client. The graphical desktop, Windows Remote Desktop and mobile browser view still need to be built. A complete power cut during a card write also remains untested.
