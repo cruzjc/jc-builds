@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title descr">
+  <title id="title">One desktop over Wi-Fi</title>
+  <desc id="descr">A Raspberry Pi connects to a desktop display and a phone. Both screens show the same unfinished note.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#172c3a"/><stop offset="1" stop-color="#0f1929"/>
+    </linearGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1.45" fill="#86a9bb" opacity=".27"/>
+    </pattern>
+    <pattern id="pins" width="12" height="13" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="6" height="6" rx="1" fill="#f1b969"/>
+    </pattern>
+    <g id="note">
+      <rect width="164" height="150" rx="10" fill="#f8f4e8"/>
+      <path d="M22 26h65" stroke="#c47e37" stroke-width="7" stroke-linecap="round"/>
+      <path d="M22 57h116M22 78h93M22 99h114M22 120h57" stroke="#67818b" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M90 111v18" stroke="#088878" stroke-width="4"/>
+    </g>
+    <g id="mount">
+      <circle r="10" fill="#f8bf73"/><circle r="6" fill="#142532"/>
+    </g>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#dots)"/>
+  <g fill="none" stroke="#65e0cf" stroke-width="4" stroke-dasharray="8 12" stroke-linecap="round">
+    <path d="M463 403h93M835 403h112"/>
+  </g>
+  <g fill="#65e0cf">
+    <circle cx="470" cy="403" r="7"/><circle cx="550" cy="403" r="7"/>
+    <circle cx="840" cy="403" r="7"/><circle cx="938" cy="403" r="7"/>
+  </g>
+  <g stroke="#94b3c2" stroke-width="5" stroke-linejoin="round">
+    <path d="M234 519h62l10 59h-82z" fill="#425c70"/>
+    <rect x="162" y="574" width="206" height="12" rx="6" fill="#7291a1"/>
+    <rect x="69" y="260" width="392" height="266" rx="20" fill="#1b3040"/>
+  </g>
+  <rect x="87" y="278" width="356" height="215" rx="9" fill="#215258"/>
+  <rect x="87" y="278" width="356" height="23" rx="7" fill="#347271"/>
+  <path d="M107 289h29m252 0h33" stroke="#abdfd8" stroke-width="6" stroke-linecap="round"/>
+  <rect x="111" y="328" width="130" height="130" rx="11" fill="#13353e"/>
+  <path d="M130 352h40m-40 28h64m-64 28h45m-45 28h60" stroke="#67cabc" stroke-width="7" stroke-linecap="round"/>
+  <use href="#note" x="215" y="320"/>
+  <circle cx="265" cy="509" r="4" fill="#65e0cf"/>
+  <g transform="translate(560 309)">
+    <rect width="270" height="190" rx="21" fill="#17665f" stroke="#61d3bf" stroke-width="5"/>
+    <use href="#mount" x="24" y="24"/><use href="#mount" x="246" y="24"/>
+    <use href="#mount" x="24" y="166"/><use href="#mount" x="246" y="166"/>
+    <rect x="46" y="11" width="177" height="26" rx="4" fill="#102432"/>
+    <rect x="48" y="12" width="173" height="24" fill="url(#pins)"/>
+    <path d="M21 62h26l18 18h48m-93 44h35l18-18h40m46-27h18l19-19h45m-81 47h40l16 16h22M110 118v27l-17 17v16m41-60v57m17-57v26l23 22v11" fill="none" stroke="#51b19d" stroke-width="4"/>
+    <rect x="79" y="52" width="93" height="82" rx="8" fill="#102731" stroke="#94b3c2" stroke-width="3"/>
+    <rect x="92" y="65" width="67" height="56" rx="3" fill="#526f7b"/>
+    <rect x="200" y="83" width="25" height="47" rx="4" fill="#152636"/>
+    <g fill="#9eb9c6" stroke="#d4e4e5" stroke-width="3">
+      <rect x="235" y="48" width="41" height="44" rx="4"/><rect x="235" y="105" width="41" height="44" rx="4"/>
+      <rect x="55" y="166" width="45" height="29" rx="4"/><rect x="130" y="166" width="32" height="29" rx="4"/>
+    </g>
+    <rect x="21" y="81" width="32" height="24" rx="4" fill="#cdf1e7"/>
+    <circle cx="205" cy="157" r="6" fill="#ffc070"/>
+  </g>
+  <g stroke="#ffc070" stroke-linecap="round" stroke-width="11" fill="none">
+    <path d="M622 210q73-61 146 0M646 235q49-41 98 0M670 260q25-21 50 0"/>
+  </g>
+  <circle cx="695" cy="281" r="7" fill="#ffc070"/>
+  <rect x="948" y="228" width="184" height="348" rx="30" fill="#142337" stroke="#95b5c4" stroke-width="5"/>
+  <rect x="960" y="242" width="160" height="320" rx="20" fill="#215258"/>
+  <rect x="1013" y="253" width="54" height="7" rx="4" fill="#0d2234"/>
+  <use href="#note" transform="translate(971 286) scale(.84)"/>
+  <g stroke="#81cabe" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 15">
+    <path d="M979 443h122M979 464h122M987 485h106"/>
+  </g>
+  <path d="M1014 505h52" stroke="#81cabe" stroke-width="10" stroke-linecap="round"/>
+  <path d="M1011 544h58" stroke="#edf7f2" stroke-width="5" stroke-linecap="round"/>
+</svg>
