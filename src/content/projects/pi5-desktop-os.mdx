@@ -1,8 +1,8 @@
 ---
 slug: "pi5-desktop-os"
 title: "Pi 5 Desktop OS"
-summary: "Pi5OS boots on a Raspberry Pi 5 and serves an encrypted shell over built-in Wi-Fi. A shared desktop for Windows and browsers is planned."
-agentSummary: "The custom Arm64 kernel runs the shell, saves notes and files on microSD and serves an encrypted TCP console over Wi-Fi. The Pi renewed its DHCP lease during use. A Windows client reconnected after a radio restart. RDP and web access are planned."
+summary: "Pi5OS starts on its own on a Raspberry Pi 5 and serves an encrypted shell over Wi-Fi. A shared desktop for Windows and browsers is planned."
+agentSummary: "Pi5OS is the default on a Raspberry Pi 5. The custom Arm64 kernel starts without a client, saves notes and files on microSD and serves an encrypted console over Wi-Fi. Raspberry Pi OS remains available for recovery. RDP and browser access are planned."
 status: "active"
 surface: "listed"
 featured: false
@@ -21,7 +21,7 @@ labStage: "building"
 
 ## Notes and files across restarts
 
-A one-time boot starts the Pi5OS kernel directly from the Pi firmware. The kernel runs the shell on the board, so closing the Windows console leaves the programs running. QEMU can exercise the same kernel on virtual hardware. You can save a note, ask a separate program for a sample edit and choose whether to accept it. An accepted edit survives a restart. A proposal that was still waiting for approval expires.
+The Pi firmware starts Pi5OS by default. It can boot and join Wi-Fi without a Windows client. The owner can switch to Raspberry Pi OS for recovery. The kernel runs the shell on the board, so closing the Windows console leaves the programs running. QEMU can exercise the same kernel on virtual hardware. You can save a note, ask a separate program for a sample edit and choose whether to accept it. An accepted edit survives a restart. A proposal that was still waiting for approval expires.
 
 The first volume holds eight small text files and one note. Each save keeps the previous version intact while the kernel checks the new copy. A separate stress test kept a draft open through 500 rounds of deliberate program faults.
 
