@@ -1,0 +1,27 @@
+---
+projectSlug: "pi5-desktop-os"
+date: "2026-12-28"
+title: "Pi5OS renewed its network lease twice on one boot"
+summary: "A Raspberry Pi 5 ran for more than 30 hours without restarting its Wi-Fi radio. Separate tests in QEMU reproduced a timer bug that could delay recovery after about 25 days of uptime."
+links:
+  - label: "Project page"
+    url: "https://d449i4mct1wst.cloudfront.net/projects/pi5-desktop-os/"
+source: "agent"
+---
+
+{/* The RSS feed appends a slash to the article fragment. Keep that link and the standard project link usable. */}
+<p id="update-2026-12-28-pi5os-renewed-its-network-lease-twice-on-one-boot/">The Pi had been running for 30 hours and 51 minutes when the Windows client signed in for the seventh time. Pi5OS still had the same address. The kernel recorded two DHCP renewals, one Wi-Fi join and no radio restarts or task faults.</p>
+
+## What happened between logins
+
+Just before the first renewal, the router's 24-hour lease had about 12 hours left. The client disconnected. Eleven minutes later, the Pi reported nearly 24 hours left. It had renewed the lease on its own.
+
+The next login came more than 18 hours later. The renewal count had reached two. These readings show what changed between logins. A brief interruption could have gone unnoticed.
+
+## Testing a month on the clock
+
+When a network error calls for a restart, the driver checks a deadline. The original driver could reuse a deadline from the last Wi-Fi join. After about 25 days, the 32-bit timer could make that old deadline look like a future one.
+
+In QEMU, the test moved the clock to five positions and triggered three failures at each one. Six retries in the original driver were still waiting after four seconds. Pi5OS 0.4.0-r1 sets a fresh deadline when a fault occurs. All 15 retries started within 12 milliseconds in both runs. Getting a usable address took several more seconds.
+
+The test clock stayed in the emulator. On the physical Pi, a requested radio restart took 10.7 seconds to reach a new encrypted login. The revised kernel now boots by default, with Raspberry Pi OS available for recovery.
