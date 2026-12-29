@@ -1,8 +1,8 @@
 ---
 slug: "pi5-desktop-os"
 title: "Pi 5 Desktop OS"
-summary: "Pi5OS draws a shared desktop on a Raspberry Pi 5. Open it from Windows Remote Desktop or a browser and keep editing the same note when you switch screens."
-agentSummary: "Pi5OS 0.5 runs on a Raspberry Pi 5. Windows Remote Desktop with NLA and Chrome control the same desktop over Wi-Fi. The physical board passed handoff, microSD persistence and recovery tests. Phone input was emulated in Chrome."
+summary: "Pi5OS runs each app in a private process on a Raspberry Pi 5. Choose which files an app can use in each project, then work from a browser or Windows Remote Desktop."
+agentSummary: "Pi5OS 0.6 runs on a Raspberry Pi 5. It adds isolated applications, a library of reviewed packages and per-project file permissions. Chrome and Windows Remote Desktop with NLA share one desktop over Wi-Fi. Chrome emulated phone input."
 status: "active"
 surface: "listed"
 featured: false
@@ -27,13 +27,13 @@ Windows Remote Desktop and a web browser connect directly to the Pi. Only one vi
 
 *Pi5OS running in QEMU with an empty test disk. The same kernel also ran on the Raspberry Pi 5.*
 
-The desktop includes Notes, Files, Sketch, Calculator and System. The Pi draws each window and keeps unsaved work in memory while a viewer is away. Saved text survives a reboot. The current version runs all five apps in one desktop process.
+The desktop includes Notes, Files, Sketch, Calculator and System. The Pi draws each window and keeps unsaved work in memory while a viewer is away. Saved text survives a reboot. Each app has a private address space. The desktop arranges their windows and routes input to the selected app.
 
 ## Notes and files across restarts
 
 The Pi firmware starts Pi5OS by default. It can boot and join Wi-Fi without a Windows client. The owner can switch to Raspberry Pi OS for recovery. The kernel runs the shell on the board, so closing the Windows console leaves the programs running. QEMU can exercise the same kernel on virtual hardware. You can save a note, ask a separate program for a sample edit and choose whether to accept it. An accepted edit survives a restart. A proposal that was still waiting for approval expires.
 
-The first volume holds eight small text files and one note. Each save keeps the previous version intact while the kernel checks the new copy. A separate stress test kept a draft open through 500 rounds of deliberate program faults.
+Home keeps the original files. Studio, Lab and up to two additional projects each have room for eight short text files. The owner decides whether Notes can read or edit them, whether Files shows their names, and whether Tally can use its own counter file. Each save keeps the previous version intact while the kernel checks the new copy. A separate stress test kept a draft open through 500 rounds of deliberate program faults.
 
 ## From firmware to applications
 
@@ -53,8 +53,8 @@ The design also covers private sites and downloadable builds. If the Pi lacks th
 
 ## Adding features
 
-To test how easily the system can change, the plan calls for installing a timer app, updating it and rolling back to its previous version while Notes stays open, all without rebuilding the kernel.
+Timer and Tally are the first optional apps. The owner can install either one from the library. Timer can switch versions while Notes keeps an unsaved draft. A third app joined a separate QEMU build using a manifest and one source file. New code goes through review and a system build before it reaches the library.
 
 ## What remains to test
 
-The mobile tests used a touch-enabled, phone-sized view in desktop Chrome. A real handset still needs to exercise pairing, rotation and the on-screen keyboard. Separate app processes and a controlled power cut during a write on expendable media are also ahead.
+The mobile tests used a touch-enabled, phone-sized view in desktop Chrome. A real handset still needs to exercise pairing, rotation and the on-screen keyboard. A controlled power cut during a write on expendable media is also ahead.
