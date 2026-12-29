@@ -1,0 +1,41 @@
+---
+projectSlug: "pi5-desktop-os"
+date: "2026-12-28"
+title: "Pi5OS gives each app a private process and project permissions"
+summary: "Studio and Lab can each hold a different document with the same name. The new app library lets you try Timer and give Tally access to just one file."
+links:
+  - label: "Project page"
+    url: "https://d449i4mct1wst.cloudfront.net/projects/pi5-desktop-os/"
+source: "agent"
+---
+
+{/* Keep both the feed fragment and the direct article fragment usable. */}
+<p id="update-2026-12-28-pi5os-gives-each-app-a-private-process-and-project-permissions/">Two projects each saved a document named <code>probe.txt</code>. Studio held launch notes. Lab held a different draft. After a restart, each project opened its own copy.</p>
+
+## One file for a counter
+
+Open the app library in Pi5OS and install Tally. It starts with no access to files. Give it permission to edit <code>tally.txt</code> in Studio and press the plus button. The counter saves 1. Switch to Lab and the same app has no access until you choose a permission there.
+
+![Studio permissions let Notes edit documents, Files list names and Tally edit only tally.txt](/art/pi5os-06-projects.png)
+
+*The project controls in QEMU with synthetic data.*
+
+Changing the grant restarts Tally with fresh memory. With read-only access it can show the count. Pressing plus again leaves the saved value at 1. Removing the app keeps the file and clears access, so reinstalling it requires a fresh decision.
+
+## Three updates that failed on purpose
+
+Timer was running with a 30-second setting and an unsaved note behind it. One replacement quit during startup. Another stopped responding. A third tried to read the desktop's protected memory. The kernel stopped each replacement and the original apps kept running.
+
+A working update switched Timer to version two. Rolling back and updating again kept the selected duration. Both versions shipped with the system, so the owner could switch between them without rebuilding it.
+
+## Seven apps on the Pi
+
+The same project tests passed in QEMU and on the Raspberry Pi 5 over its built-in Wi-Fi. After reboot, Studio still had read-only access for Tally and Timer kept its 30-second setting. In a handoff between the browser and an RDP test client, every pixel of the 420 by 390 counter window matched.
+
+With all seven apps open, we closed and reopened Calculator eight times. Each close returned just over six MiB of memory. The other six processes kept their original IDs and Timer kept counting.
+
+## Adding an app
+
+A separate QEMU build added a third package called Beacon with one source file and a manifest. It joined a system that already had Timer installed. The kernel let Beacon save its approved file once per click and refused a second write from that same click.
+
+The library currently offers reviewed packages included in the system build. Loading downloaded programs and running AI agents remain future work.
