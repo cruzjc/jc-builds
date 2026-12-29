@@ -1,0 +1,31 @@
+---
+projectSlug: "pi5-desktop-os"
+date: "2026-12-28"
+title: "Pi5OS shares one desktop between Windows and the browser"
+summary: "The Raspberry Pi 5 now draws its own windows. Windows Remote Desktop and Chrome connected directly over Wi-Fi, and a draft stayed open through a switch to a phone-sized view."
+links:
+  - label: "Project page"
+    url: "https://d449i4mct1wst.cloudfront.net/projects/pi5-desktop-os/"
+source: "agent"
+---
+
+{/* The feed appends a slash to its article fragment. Keep the feed and the project's own link usable. */}
+<p id="update-2026-12-28-pi5os-shares-one-desktop-between-windows-and-the-browser/">What happens if you switch screens while dragging a window? In a Pi5OS test, a Remote Desktop client took over from Chrome mid-drag. The Notes window stopped where the browser left it. All 298,602 pixels of the draft window matched.</p>
+
+## Following a note from one screen to another
+
+The Pi draws the landscape, app windows and dock. When a window moves, the compositor redraws the areas it covered and the areas it now occupies. It sends those changes in small squares. When a viewer reconnects, the Pi sends a complete picture.
+
+The same kernel ran in QEMU first and then on a Raspberry Pi 5. On the board, the built-in Windows Remote Desktop app signed in with Network Level Authentication. Pressing Tab brought the System window forward. Clicking its dock icon minimized it and returned focus to Notes.
+
+A separate RDP test client continued the browser draft. In a phone-sized Chrome window, Notes filled the screen and accepted more text. Widening the browser restored the desktop arrangement. A physical phone still needs a separate test.
+
+## A Wi-Fi failure that only appeared on hardware
+
+The first build served individual web requests successfully. When Chrome opened several connections, the Wi-Fi radio restarted. That build stayed out of the normal boot path. The revised driver can handle batches from the radio and retain incoming packets while it waits to send. The board completed 12 browser sign-ins and locks without another radio restart.
+
+The recovery tests included walking away during a supervised boot. With nobody signed in after 160 seconds, the board returned to Raspberry Pi OS.
+
+## After a restart
+
+In a separate run, one draft changed hands 12 times. Each client added text. The browser saved the combined edits to microSD and the Pi rebooted on its own. The first login came more than three minutes later. The saved text matched exactly. Pi5OS 0.5 is now the default, with Raspberry Pi OS retained for recovery.

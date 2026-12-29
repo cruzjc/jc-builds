@@ -1,8 +1,8 @@
 ---
 slug: "pi5-desktop-os"
 title: "Pi 5 Desktop OS"
-summary: "Pi5OS starts on its own on a Raspberry Pi 5 and serves an encrypted shell over Wi-Fi. A shared desktop for Windows and browsers is planned."
-agentSummary: "Pi5OS is the default on a Raspberry Pi 5. The custom Arm64 kernel starts without a client, saves notes and files on microSD and serves an encrypted console over Wi-Fi. Raspberry Pi OS remains available for recovery. RDP and browser access are planned."
+summary: "Pi5OS draws a shared desktop on a Raspberry Pi 5. Open it from Windows Remote Desktop or a browser and keep editing the same note when you switch screens."
+agentSummary: "Pi5OS 0.5 runs on a Raspberry Pi 5. Windows Remote Desktop with NLA and Chrome control the same desktop over Wi-Fi. The physical board passed handoff, microSD persistence and recovery tests. Phone input was emulated in Chrome."
 status: "active"
 surface: "listed"
 featured: false
@@ -19,15 +19,21 @@ order: 1011
 labStage: "building"
 ---
 
+## One desktop across devices
+
+Windows Remote Desktop and a web browser connect directly to the Pi. Only one viewer controls the desktop at a time. When another viewer signs in, it gets the same open windows. On a narrow display the active app fills the work area. Widen the browser again and the original layout returns.
+
+![Notes and a live System window above a five-app dock on the Pi5OS landscape](/art/pi5os-05-qemu.png)
+
+*Pi5OS running in QEMU with an empty test disk. The same kernel also ran on the Raspberry Pi 5.*
+
+The desktop includes Notes, Files, Sketch, Calculator and System. The Pi draws each window and keeps unsaved work in memory while a viewer is away. Saved text survives a reboot. The current version runs all five apps in one desktop process.
+
 ## Notes and files across restarts
 
 The Pi firmware starts Pi5OS by default. It can boot and join Wi-Fi without a Windows client. The owner can switch to Raspberry Pi OS for recovery. The kernel runs the shell on the board, so closing the Windows console leaves the programs running. QEMU can exercise the same kernel on virtual hardware. You can save a note, ask a separate program for a sample edit and choose whether to accept it. An accepted edit survives a restart. A proposal that was still waiting for approval expires.
 
 The first volume holds eight small text files and one note. Each save keeps the previous version intact while the kernel checks the new copy. A separate stress test kept a draft open through 500 rounds of deliberate program faults.
-
-## One desktop across devices
-
-The Pi would keep applications running when a client disconnects. Open a note on Windows, switch to a phone and continue typing in the same document. The editor would fill the phone screen and return to its original window on the desktop.
 
 ## From firmware to applications
 
@@ -37,7 +43,7 @@ After a radio restart, the client opened a fresh connection and continued editin
 
 On a single boot lasting more than 30 hours, Pi5OS renewed its network lease twice between logins. The board kept its address and recorded one Wi-Fi join.
 
-Two services on the Pi would share one desktop. Windows Remote Desktop would use RDP. Desktop and mobile browsers would use HTTPS and a secure WebSocket. Only one client would control the session at a time.
+The Windows app signs in with Network Level Authentication and a one-time Pi account. The browser uses HTTPS and a secure WebSocket. The Pi sends a complete frame when a client connects, then sends the parts of the screen that change.
 
 ## A workspace for agents
 
@@ -51,4 +57,4 @@ To test how easily the system can change, the plan calls for installing a timer 
 
 ## What remains to test
 
-The next step is to connect a window manager and the first graphical app to a shared display. Cutting power to the entire board during a write still needs a separate test on expendable media. The desktop release test requires Windows Remote Desktop and a mobile browser to resume the same note directly on the Pi.
+The mobile tests used a touch-enabled, phone-sized view in desktop Chrome. A real handset still needs to exercise pairing, rotation and the on-screen keyboard. Separate app processes and a controlled power cut during a write on expendable media are also ahead.
