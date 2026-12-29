@@ -14,7 +14,7 @@ tags:
   - "ai-agents"
 repoUrls: []
 heroImage: "/art/pi5-desktop-os.svg"
-lastUpdated: "2026-12-27"
+lastUpdated: "2026-12-28"
 order: 1011
 labStage: "building"
 ---
@@ -34,6 +34,8 @@ The Pi would keep applications running when a client disconnects. Open a note on
 The kernel uses its own microSD and Wi-Fi drivers with the Pi's board and radio firmware. It uses lwIP for IPv4 and TCP and Mbed TLS for the encrypted console. One paired Windows client can connect at a time.
 
 After a radio restart, the client opened a fresh connection and continued editing. In a separate test, the Pi renewed its lease while a CPU-bound program ran. The same connection handled 200 read commands and a 50-second pause. A later boot recovered all three journal lines from microSD.
+
+On a single boot lasting more than 30 hours, Pi5OS renewed its network lease twice between logins. The board kept its address and recorded one Wi-Fi join.
 
 Two services on the Pi would share one desktop. Windows Remote Desktop would use RDP. Desktop and mobile browsers would use HTTPS and a secure WebSocket. Only one client would control the session at a time.
 
