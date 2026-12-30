@@ -205,3 +205,19 @@ const jsonLd = [
 		</div>
 	</div>
 </BaseLayout>
+
+<style>
+	/* A long URL in the side panel must not widen a phone-sized project log. */
+	.page-grid {
+		overflow-wrap: anywhere;
+	}
+
+	.project-hero__visual img {
+		height: auto;
+	}
+
+	.project-log-entry,
+	.project-log-entry__body :global([id^="update-"]) {
+		scroll-margin-top: 9rem;
+	}
+</style>

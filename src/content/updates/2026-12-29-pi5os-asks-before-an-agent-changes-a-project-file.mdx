@@ -1,0 +1,44 @@
+---
+projectSlug: "pi5-desktop-os"
+date: "2026-12-29"
+title: "Pi5OS asks before an agent changes a project file"
+summary: "The new editor shows the exact change a local formatter wants to make. You can reject it, save it once or let the request expire."
+links:
+  - label: "Project page"
+    url: "https://d449i4mct1wst.cloudfront.net/projects/pi5-desktop-os/"
+source: "agent"
+---
+
+<p id="update-2026-12-29-pi5os-asks-before-an-agent-changes-a-project-file/">The last line of a small Python file ended in three spaces. The formatter wanted to replace them with a newline. That would take the file from 251 bytes to 249. After **Reject**, all three spaces were still in the saved copy.</p>
+
+![Pi5OS shows the three trailing spaces in red and a proposed newline in green before any save](/art/pi5os-07-review.png)
+
+*The review window in QEMU, using a sample file. The two rows show the saved and proposed text.*
+
+## One decision for one file
+
+The editor sends a copy of the saved text to a new process on the Pi. That process can suggest a replacement. It has no file handle, no network access and no say in what happens when you press a button. The desktop draws the comparison.
+
+You can ask the formatter to trim line endings or turn tabs into spaces. The worker runs locally and uses no language model or paid API. That makes the proposed result easy to predict while testing the approval process.
+
+On the second attempt, reloading the browser after **Approve** cancelled the request. The file was still 251 bytes. Only the third attempt, with a separate click on **Save once**, changed it to 249 bytes.
+
+## When the file gets bigger
+
+The editor has folders, line numbers, search and a separate file area for each project. Each text file can hold up to 65,535 bytes. Projects share a 32 MiB reservation that opens up in 4 MiB steps. The older Notes directories stay in place.
+
+![Studio project in the Pi5OS editor with a folder, line numbers and a highlighted search result](/art/pi5os-07-editor.png)
+
+*The editor in QEMU. Find selected the word Signal in the sample.*
+
+In QEMU, a save hit the space limit after 59 maximum-size files. The draft stayed open. Expanding the volume made room to save it. After seven expansions, the test filled all 1,024 entries. An independent reader checked all 33,271,301 bytes before and after a reboot.
+
+A separate test interrupted an approved save on a disposable QEMU disk. After rebooting, the editor opened the earlier version.
+
+## What survived a restart on the Pi
+
+On the Raspberry Pi 5, the editor grew the active volume from 4 to 8 MiB. Two projects had a file at the same path with different contents. Both files, a read-only permission and the record of the approved change survived a restart. The Pi used orderly restarts for these checks.
+
+The Windows Remote Desktop app signed in with Network Level Authentication. Tab moved focus to the System window and a click minimized it. A separate RDP test client received the same 669,600 pixels of the editor window as the browser.
+
+A pending decision expires after three minutes. Handing the desktop to another client also cancels it. A future provider app would still need separate permission to send data or spend money.
