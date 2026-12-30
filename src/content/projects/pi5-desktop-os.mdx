@@ -1,8 +1,8 @@
 ---
 slug: "pi5-desktop-os"
 title: "Pi 5 Desktop OS"
-summary: "Pi5OS runs each app in a private process on a Raspberry Pi 5. Choose which files an app can use in each project, then work from a browser or Windows Remote Desktop."
-agentSummary: "Pi5OS 0.6 runs on a Raspberry Pi 5. It adds isolated applications, a library of reviewed packages and per-project file permissions. Chrome and Windows Remote Desktop with NLA share one desktop over Wi-Fi. Chrome emulated phone input."
+summary: "Edit project files on a Raspberry Pi 5 from a browser or Windows Remote Desktop. Each app has its own process, and a local agent can propose changes for review."
+agentSummary: "Pi5OS 0.7 adds a project editor, expandable local storage and single-use file approvals for a local formatter. Isolated apps share a Pi 5 desktop over Wi-Fi. Windows requires NLA. Phone input was emulated in Chrome."
 status: "active"
 surface: "listed"
 featured: false
@@ -14,7 +14,7 @@ tags:
   - "ai-agents"
 repoUrls: []
 heroImage: "/art/pi5-desktop-os.svg"
-lastUpdated: "2026-12-28"
+lastUpdated: "2026-12-29"
 order: 1011
 labStage: "building"
 ---
@@ -23,17 +23,23 @@ labStage: "building"
 
 Windows Remote Desktop and a web browser connect directly to the Pi. Only one viewer controls the desktop at a time. When another viewer signs in, it gets the same open windows. On a narrow display the active app fills the work area. Widen the browser again and the original layout returns.
 
-![Notes and a live System window above a five-app dock on the Pi5OS landscape](/art/pi5os-05-qemu.png)
+![The Pi5OS project editor showing sample code and a selected search result in Studio](/art/pi5os-07-editor.png)
 
-*Pi5OS running in QEMU with an empty test disk. The same kernel also ran on the Raspberry Pi 5.*
+*A sample project in QEMU. The same kernel also runs on a Raspberry Pi 5.*
 
-The desktop includes Notes, Files, Sketch, Calculator and System. The Pi draws each window and keeps unsaved work in memory while a viewer is away. Saved text survives a reboot. Each app has a private address space. The desktop arranges their windows and routes input to the selected app.
+The desktop includes Editor, Notes, Files, Sketch, Calculator and System. The Pi draws each window and keeps unsaved work in memory while a viewer is away. Saved text survives a reboot. Each app has a private address space. The desktop arranges their windows and routes input to the selected app.
+
+## Editing a project
+
+Create a folder, save a text file and use Find to select a matching phrase. From **Ask agent**, choose a local formatter. The desktop shows exactly which bytes would change. You can reject the proposal or review the full comparison, then authorize a single save. The formatter cannot write the file on its own.
+
+Projects share an expandable 32 MiB reservation with room for 1,024 files and folders. Editor accepts up to 65,535 bytes of ASCII text per file. The owner can let Editor make changes in one project, read another and leave a third closed.
 
 ## Notes and files across restarts
 
 The Pi firmware starts Pi5OS by default. It can boot and join Wi-Fi without a Windows client. The owner can switch to Raspberry Pi OS for recovery. The kernel runs the shell on the board, so closing the Windows console leaves the programs running. QEMU can exercise the same kernel on virtual hardware. You can save a note, ask a separate program for a sample edit and choose whether to accept it. An accepted edit survives a restart. A proposal that was still waiting for approval expires.
 
-Home keeps the original files. Studio, Lab and up to two additional projects each have room for eight short text files. The owner decides whether Notes can read or edit them, whether Files shows their names, and whether Tally can use its own counter file. Each save keeps the previous version intact while the kernel checks the new copy. A separate stress test kept a draft open through 500 rounds of deliberate program faults.
+The earlier Notes directory in each project still holds up to eight short text files. Home, Studio, Lab and two optional projects each have their own directory. The owner decides whether Notes can read or edit them, whether Files shows their names, and whether Tally can use its own counter file. Each save keeps the previous version intact while the kernel checks the new copy. A separate stress test kept a draft open through 500 rounds of deliberate program faults.
 
 ## From firmware to applications
 
@@ -47,7 +53,7 @@ The Windows app signs in with Network Level Authentication and a one-time Pi acc
 
 ## A workspace for agents
 
-The Pi would keep the project files, run the tools and record each decision. Separate provider apps could request model responses using an approved connection. A project could assign a reviewer just the proposed changes and test results. Each paid API request would wait for the owner.
+The Pi keeps project files and a short history of committed changes. The current worker formats text locally. Separate provider apps could request model responses using an approved connection. A project could assign a reviewer just the proposed changes and test results. Each paid API request would wait for the owner.
 
 The design also covers private sites and downloadable builds. If the Pi lacks the tools to build a particular format, the desktop would show that limitation.
 
