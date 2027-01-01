@@ -1,8 +1,8 @@
 ---
 slug: "pi5-desktop-os"
 title: "Pi 5 Desktop OS"
-summary: "Edit project files on a Raspberry Pi 5 from a browser or Windows Remote Desktop. Each app has its own process, and a local agent can propose changes for review."
-agentSummary: "Pi5OS 0.7 adds a project editor, expandable local storage and single-use file approvals for a local formatter. Isolated apps share a Pi 5 desktop over Wi-Fi. Windows requires NLA. Phone input was emulated in Chrome."
+summary: "Review changes across four files, restore an earlier project and keep secrets in a separate vault on a Raspberry Pi 5. Open the desktop in a browser or Windows Remote Desktop."
+agentSummary: "Pi5OS 0.8 groups local formatter changes into a single approval. Project history supports reversible rollback. A separate encrypted vault uses a key protected by the paired Windows account. Windows RDP requires NLA. Chrome emulates phone input."
 status: "active"
 surface: "listed"
 featured: false
@@ -14,7 +14,7 @@ tags:
   - "ai-agents"
 repoUrls: []
 heroImage: "/art/pi5-desktop-os.svg"
-lastUpdated: "2026-12-29"
+lastUpdated: "2026-12-31"
 order: 1011
 labStage: "building"
 ---
@@ -31,9 +31,23 @@ The desktop includes Editor, Notes, Files, Sketch, Calculator and System. The Pi
 
 ## Editing a project
 
-Create a folder, save a text file and use Find to select a matching phrase. From **Ask agent**, choose a local formatter. The desktop shows exactly which bytes would change. You can reject the proposal or review the full comparison, then authorize a single save. The formatter cannot write the file on its own.
+Create a folder, save a text file and use Find to select a matching phrase. From **Ask agent**, select up to four saved files and choose a local formatter. The desktop shows exactly which bytes would change. Review each page, then approve or reject the set. The formatter cannot write files on its own.
 
 Projects share an expandable 32 MiB reservation with room for 1,024 files and folders. Editor accepts up to 65,535 bytes of ASCII text per file. The owner can let Editor make changes in one project, read another and leave a third closed.
+
+## Project history
+
+An approved set becomes one revision. Choose a revision in **History** and preview the project as it was just before that change. Restore saves another revision, so the owner can undo the restore. Each project retains the newest complete changes that fit in 32 path records. A four-file edit uses four records.
+
+![Pi5OS lists a group of four edits above the individual file creations](/art/pi5os-08-history.png)
+
+*A sample project in QEMU. Rolling back the selected entry restores the original four files together.*
+
+## Project secrets
+
+The Pi stores names and values in a separate encrypted vault. Each project has room for 16 records. The paired Windows account protects a random key for each project. Opening a vault involves matching a request on the Pi desktop and the PC. A 12-second reveal also requires Windows Hello. Apps and the local formatter have no command to read the values.
+
+Restoring files leaves the vault unchanged. Keep the paired Windows profile and its protected key files. Losing them can permanently cut off access.
 
 ## Notes and files across restarts
 
@@ -49,7 +63,7 @@ After a radio restart, the client opened a fresh connection and continued editin
 
 On a single boot lasting more than 30 hours, Pi5OS renewed its network lease twice between logins. The board kept its address and recorded one Wi-Fi join.
 
-The Windows app signs in with Network Level Authentication and a one-time Pi account. The browser uses HTTPS and a secure WebSocket. The Pi sends a complete frame when a client connects, then sends the parts of the screen that change.
+The Windows app signs in with Network Level Authentication and a one-time Pi account. The launcher can copy each sign-in field separately. The browser uses HTTPS and a secure WebSocket. The Pi sends a complete frame when a client connects, then sends the parts of the screen that change.
 
 ## A workspace for agents
 
