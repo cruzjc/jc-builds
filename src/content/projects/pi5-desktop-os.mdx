@@ -1,8 +1,8 @@
 ---
 slug: "pi5-desktop-os"
 title: "Pi 5 Desktop OS"
-summary: "Review changes across four files, restore an earlier project and keep secrets in a separate vault on a Raspberry Pi 5. Open the desktop in a browser or Windows Remote Desktop."
-agentSummary: "Pi5OS 0.8 groups local formatter changes into a single approval. Project history supports reversible rollback. A separate encrypted vault uses a key protected by the paired Windows account. Windows RDP requires NLA. Chrome emulates phone input."
+summary: "Use ChatGPT, Claude, Gemini or Grok with a manual handoff, or approve one API request. Review edits on a Raspberry Pi 5 desktop shared by Windows and the web."
+agentSummary: "Pi5OS 0.9.1 supports manual subscription handoffs, two custom HTTPS profiles per project, single-request cost approvals and file review. Controlled services tested four API formats. Windows NLA and browser access share an optional backup account."
 status: "active"
 surface: "listed"
 featured: false
@@ -14,7 +14,7 @@ tags:
   - "ai-agents"
 repoUrls: []
 heroImage: "/art/pi5-desktop-os.svg"
-lastUpdated: "2026-12-31"
+lastUpdated: "2027-01-01"
 order: 1011
 labStage: "building"
 ---
@@ -28,6 +28,14 @@ Windows Remote Desktop and a web browser connect directly to the Pi. Only one vi
 *A sample project in QEMU. The same kernel also runs on a Raspberry Pi 5.*
 
 The desktop includes Editor, Notes, Files, Sketch, Calculator and System. The Pi draws each window and keeps unsaved work in memory while a viewer is away. Saved text survives a reboot. Each app has a private address space. The desktop arranges their windows and routes input to the selected app.
+
+## A workspace for agents
+
+**Agents** offers a manual subscription path for ChatGPT, Claude, Gemini and Grok. The owner chooses which saved files to share, checks a preview and transfers the task to the provider’s own app. The owner can then paste a reply back into the project. The Pi does not sign in to consumer accounts.
+
+For a direct request, the owner can configure a named service or one of two custom HTTPS connections per project. Each request needs a new approval. Before a paid request the Pi shows the selected model, its estimated cost and the owner’s limit. The estimate depends on the supplied rates. A provider must enforce any hard cap. If a service asks for payment or reports a rate limit, the Pi stops. It cannot switch to a paid connection on its own.
+
+Replies arrive as untrusted text. An isolated worker prepares edits for review. Only a separate save decision can change the selected files. A short project log keeps outcomes without prompts or replies. The tests used temporary services, with no calls to provider accounts.
 
 ## Editing a project
 
@@ -63,18 +71,14 @@ After a radio restart, the client opened a fresh connection and continued editin
 
 On a single boot lasting more than 30 hours, Pi5OS renewed its network lease twice between logins. The board kept its address and recorded one Wi-Fi join.
 
-The Windows app signs in with Network Level Authentication and a one-time Pi account. The launcher can copy each sign-in field separately. The browser uses HTTPS and a secure WebSocket. The Pi sends a complete frame when a client connects, then sends the parts of the screen that change.
-
-## A workspace for agents
-
-The Pi keeps project files and a short history of committed changes. The current worker formats text locally. Separate provider apps could request model responses using an approved connection. A project could assign a reviewer just the proposed changes and test results. Each paid API request would wait for the owner.
-
-The design also covers private sites and downloadable builds. If the Pi lacks the tools to build a particular format, the desktop would show that limitation.
+The Windows app signs in with Network Level Authentication. The owner can use a one-time Pi account or enroll a separate permanent Pi username and passphrase for the browser and Remote Desktop. The permanent login opens the desktop while vault access still depends on the paired account. For a one-time login, the launcher can copy each field separately. The browser uses HTTPS and a secure WebSocket. The Pi sends a complete frame when a client connects, then sends the parts of the screen that change.
 
 ## Adding features
 
 Timer and Tally are the first optional apps. The owner can install either one from the library. Timer can switch versions while Notes keeps an unsaved draft. A third app joined a separate QEMU build using a manifest and one source file. New code goes through review and a system build before it reaches the library.
 
+The design also covers private sites and downloadable builds. If the Pi lacks the tools to build a particular format, the desktop would show that limitation.
+
 ## What remains to test
 
-The mobile tests used a touch-enabled, phone-sized view in desktop Chrome. A real handset still needs to exercise pairing, rotation and the on-screen keyboard. A controlled power cut during a write on expendable media is also ahead.
+The mobile tests used a touch-enabled, phone-sized view in desktop Chrome. The next checks include a real handset for pairing, rotation and typing, and a controlled power cut during a write on expendable media. The direct APIs still need live provider testing. Subscription sign-in takes place in the provider’s own app.

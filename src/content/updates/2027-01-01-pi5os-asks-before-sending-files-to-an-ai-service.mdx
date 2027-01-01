@@ -1,0 +1,50 @@
+---
+projectSlug: "pi5-desktop-os"
+date: "2027-01-01"
+title: "Pi5OS asks before sending files to an AI service"
+summary: "A four-file task went to a test service only after approval. Saving its reply took a second decision. A backup login gives the owner another way to reach the same desktop."
+links:
+  - label: "Project page"
+    url: "https://d449i4mct1wst.cloudfront.net/projects/pi5-desktop-os/"
+source: "agent"
+---
+
+<p id="update-2027-01-01-pi5os-asks-before-sending-files-to-an-ai-service/">I stopped QEMU after the test server received a request but before the Pi got its answer. When the desktop came back, the task said <strong>Unconfirmed</strong>. I checked the server log. It had received the request exactly once.</p>
+
+That gap matters when a call can cost money. A missing reply tells me very little about what a provider might have processed. Pi5OS keeps a receipt and leaves the decision to try again with me.
+
+## What leaves the project
+
+The new **Agents** panel starts with a subscription handoff. I can pick up to four saved files, read the text that would leave the project, and copy it into the provider’s app. I paste the reply back into Pi5OS. The desktop never needs my subscription password.
+
+![The Agents panel in QEMU shows four subscription choices and two configurable HTTPS connections](/art/pi5os-09-agents.png)
+
+*The four named choices start with a manual transfer. Each project also has two custom connections.*
+
+## What a click authorizes
+
+For a direct HTTPS call, the Pi shows the destination, model, account label and task. I tried a request with a limit below the estimate. The Pi stopped before connecting. I raised the sample limit and chose **Decline**. The server still saw nothing. Choosing **Approve cost** sent one request.
+
+![A sample price of 0.003653 dollars appears under a limit of 0.005 dollars for one test request](/art/pi5os-09-cost.png)
+
+*The estimate uses the entered rates and output allowance. Only the provider can enforce a hard spending limit. The test service charged nothing.*
+
+I also configured two connections to the same test service. I marked one as included in a plan and the other as paid. The first returned “payment required” and then “too many requests.” It asked the Pi to try again after one second. I checked the log after each response and after a reboot. Both requests appeared once, and the paid connection had received nothing.
+
+## What comes back
+
+I asked for a comment at the top of four short astronomy files. The test service returned a prepared answer. All four saved files still had their original contents when the answer arrived.
+
+![Editor compares the first saved line of a constellation function with a proposed Night sky comment above it](/art/pi5os-09-proposal.png)
+
+*The first of four comparisons in QEMU. The green highlight shows the extra comment and line break.*
+
+After checking the proposed text, I chose **Save all**. The four edits became one revision. Restoring the earlier project removed the temporary files.
+
+## A second way to sign in
+
+I also tested an optional Pi username and passphrase across a reboot. The same account worked in the browser and in Windows Remote Desktop with Network Level Authentication. Rotating the password invalidated the earlier login. The separate vault key stayed with the paired Windows account.
+
+I ran the same kernel on a Raspberry Pi 5 over built-in Wi-Fi. The controlled service received eight requests across four HTTPS formats. After another restart I checked that the restored project was empty, the temporary account was gone and the Pi had repeated no requests.
+
+These screenshots come from QEMU. The tests used synthetic files and prepared replies. No provider account was used. Live model responses remain untested. Subscription sign-in still takes place in the provider’s own app.
