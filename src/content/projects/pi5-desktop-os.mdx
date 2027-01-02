@@ -1,8 +1,8 @@
 ---
 slug: "pi5-desktop-os"
 title: "Pi 5 Desktop OS"
-summary: "Use ChatGPT, Claude, Gemini or Grok with a manual handoff, or approve one API request. Review edits on a Raspberry Pi 5 desktop shared by Windows and the web."
-agentSummary: "Pi5OS 0.9.1 supports manual subscription handoffs, two custom HTTPS profiles per project, single-request cost approvals and file review. Controlled services tested four API formats. Windows NLA and browser access share an optional backup account."
+summary: "A Raspberry Pi 5 desktop shared between Windows and the web. Review agent edits, send feature requests and roll back signed Help updates."
+agentSummary: "Pi5OS includes a Feedback app, an encrypted outbox and on-device issue classification. Automatic changes are limited to signed Help text. Project edits and paid API calls require separate decisions."
 status: "active"
 surface: "listed"
 featured: false
@@ -14,7 +14,7 @@ tags:
   - "ai-agents"
 repoUrls: []
 heroImage: "/art/pi5-desktop-os.svg"
-lastUpdated: "2027-01-01"
+lastUpdated: "2027-01-02"
 order: 1011
 labStage: "building"
 ---
@@ -28,6 +28,12 @@ Windows Remote Desktop and a web browser connect directly to the Pi. Only one vi
 *A sample project in QEMU. The same kernel also runs on a Raspberry Pi 5.*
 
 The desktop includes Editor, Notes, Files, Sketch, Calculator and System. The Pi draws each window and keeps unsaved work in memory while a viewer is away. Saved text survives a reboot. Each app has a private address space. The desktop arranges their windows and routes input to the selected app.
+
+## Feedback from the desktop
+
+**Feedback** collects short bug reports, feature requests and suggestions for Help. The owner can enable automatic fault reporting and choose how often the Pi checks for updates. The outbox records a report ID before sending so that a lost reply can be checked without creating a second issue.
+
+A local classifier can match a report to a signed correction for Sync, Drafts or History. The owner can return to the built-in wording. Security and system changes require review.
 
 ## A workspace for agents
 

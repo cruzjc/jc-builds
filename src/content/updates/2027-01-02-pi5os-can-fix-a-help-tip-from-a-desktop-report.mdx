@@ -1,0 +1,52 @@
+---
+projectSlug: "pi5-desktop-os"
+date: "2027-01-02"
+title: "Pi5OS can fix a Help tip from a desktop report"
+summary: "A local classifier matched a report to signed replacement text. Pi5OS kept the security-sensitive report for review and recovered a lost reply without sending a duplicate."
+links:
+  - label: "Project page"
+    url: "https://d449i4mct1wst.cloudfront.net/projects/pi5-desktop-os/"
+source: "agent"
+---
+
+<p id="update-2027-01-02-pi5os-can-fix-a-help-tip-from-a-desktop-report/">I asked Pi5OS what to do when a report gets stuck offline. The original Help tip told me a report could wait in the outbox. It left out the part I needed most. Which button should I press?</p>
+
+The replacement says to reconnect Wi-Fi and choose **Check now**. If delivery is uncertain, it tells me to look for an issue number before sending another report. That second sentence earned its place in a power-loss test.
+
+## A missing reply
+
+In QEMU I wrote a feature request to pin a project to the desktop. I let the test service accept it, then cut power to the virtual machine before the reply came back.
+
+![The Pi5OS Feedback form in QEMU with a request to pin a project to the desktop](/art/pi5os-010-feature.png)
+
+*The Feature tab opens a draft. I can review what will leave the desktop before I queue it.*
+
+Each report has a random ID. Pi5OS saves that ID and the attempt before sending. After reboot, the outbox found the matching issue and displayed its number. The service received the feature request once.
+
+I ran another test with a Help report and the desktop locked. This time the service went offline before Pi5OS could send the report. I brought the service back and left the desktop locked. One hour later on the guest clock, the Pi5OS timer ran. The test service recorded one issue and one correction.
+
+## Four reports, one change
+
+I ran two isolated app failures. They produced one diagnostic with a fixed description. The report left out the contents of the app, its files and the crash registers.
+
+I also wrote a Help request that tried to change a security rule. It went to **Owner review**, along with the diagnostic and the feature request.
+
+![Four synthetic issues in the QEMU outbox with three held for review and a Sync Help correction applied](/art/pi5os-010-diagnostic.png)
+
+*Only the request about retrying an offline report qualified for a change. The numbers here belong to a test service.*
+
+A small classifier running on the device matches requests to a few Help topics. It can pick an existing correction that a publisher has signed. The update service checks the issue again, verifies the signature and reads back the change before displaying it. I tried changing the issue halfway through that process. The write stopped.
+
+![The updated Sync tip offers a specific next step and a button to restore the built-in wording](/art/pi5os-010-updated.png)
+
+*Use original brings back the previous wording. Pi5OS still remembers the highest revision it has verified.*
+
+## The same correction on the Pi
+
+The physical test stopped just after GitHub accepted the report. The Pi had saved the issue number, so I could check the issue and resume without filing it again. A temporary service on the paired PC handled GitHub authorization for this exercise. The Pi chose the correction, published one text change and read it back.
+
+I switched to the original wording, reapplied the update and shut down the test service. After a restart, the Pi still showed the corrected tip. I removed the test settings and closed the issue.
+
+This first version covers three Help topics. Changes to the kernel, drivers, access rules and update service still need a person to review and test them.
+
+These captures show synthetic QEMU tests. The desktop also ran at phone widths in a touch-enabled browser. No model provider account was used.
